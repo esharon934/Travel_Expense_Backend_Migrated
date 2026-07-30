@@ -1,0 +1,6 @@
+schema = "TRAVELEXPENSE";
+start_with = 1000;
+increment_by = 1;
+maxvalue = 999999999;
+cycles = false;
+depends_on = ["travelexpense.db.tables::Employee"];

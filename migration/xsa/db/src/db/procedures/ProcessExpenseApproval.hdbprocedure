@@ -1,0 +1,84 @@
+PROCEDURE "travelexpense_backend.db.procedures::ProcessExpenseApproval"(
+    IN  im_expense_id       INTEGER,
+    IN  im_action           NVARCHAR(20),
+    IN  im_approved_amount  DECIMAL(15,2),
+    OUT ov_reimbursed_total DECIMAL(15,2),
+    OUT ov_policy_flag      NVARCHAR(20)
+)
+LANGUAGE SQLSCRIPT
+SQL SECURITY INVOKER
+AS
+BEGIN
+
+    DECLARE lv_travel_request_id INTEGER;
+    DECLARE lv_travel_type NVARCHAR(20);
+    DECLARE lv_expense_type NVARCHAR(20);
+    DECLARE lv_requested_amount DECIMAL(15,2);
+    DECLARE lv_max_allowed DECIMAL(15,2);
+    DECLARE lv_final_approved DECIMAL(15,2);
+
+    SELECT "TRAVEL_REQUEST_ID",
+           "EXPENSE_TYPE",
+           "REQUESTED_AMOUNT"
+      INTO lv_travel_request_id,
+           lv_expense_type,
+           lv_requested_amount
+      FROM "travelexpense_backend.db.tables::ExpenseClaim"
+     WHERE "EXPENSE_ID" = :im_expense_id;
+
+    SELECT "TRAVEL_TYPE"
+      INTO lv_travel_type
+      FROM "travelexpense_backend.db.tables::TravelRequest"
+     WHERE "TRAVEL_REQUEST_ID" = :lv_travel_request_id;
+
+    SELECT MAX("MAX_AMOUNT_ALLOWED")
+      INTO lv_max_allowed
+      FROM "travelexpense_backend.db.tables::ExpensePolicy"
+     WHERE "TRAVEL_TYPE" = :lv_travel_type
+       AND "EXPENSE_TYPE" = :lv_expense_type;
+
+    IF :im_action = 'REJECTED' THEN
+
+        lv_final_approved := 0.00;
+        ov_policy_flag := NULL;
+
+    ELSE
+
+        lv_final_approved := :im_approved_amount;
+
+        ov_policy_flag :=
+            CASE
+                WHEN :lv_max_allowed IS NOT NULL
+                 AND :lv_requested_amount > :lv_max_allowed
+                THEN 'OVER_LIMIT'
+                ELSE NULL
+            END;
+
+        IF :lv_max_allowed IS NOT NULL
+           AND :lv_final_approved > :lv_max_allowed THEN
+            lv_final_approved := :lv_max_allowed;
+        END IF;
+
+    END IF;
+
+    UPDATE "travelexpense_backend.db.tables::ExpenseClaim"
+       SET "STATUS" = :im_action,
+           "APPROVED_AMOUNT" = :lv_final_approved,
+           "POLICY_FLAG" = :ov_policy_flag
+     WHERE "EXPENSE_ID" = :im_expense_id;
+
+    SELECT SUM("APPROVED_AMOUNT")
+      INTO ov_reimbursed_total
+      FROM "travelexpense_backend.db.tables::ExpenseClaim"
+     WHERE "TRAVEL_REQUEST_ID" = :lv_travel_request_id
+       AND "STATUS" = 'APPROVED';
+
+    IF :ov_reimbursed_total IS NULL THEN
+        ov_reimbursed_total := 0.00;
+    END IF;
+
+    UPDATE "travelexpense_backend.db.tables::TravelRequest"
+       SET "REIMBURSED_AMOUNT" = :ov_reimbursed_total
+     WHERE "TRAVEL_REQUEST_ID" = :lv_travel_request_id;
+
+END;

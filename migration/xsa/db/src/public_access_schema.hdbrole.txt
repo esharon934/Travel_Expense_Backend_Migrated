@@ -1,0 +1,13 @@
+{
+    "role": {
+        "name": "travelexpense_backend::PublicAccessSchema",
+        "schema_privileges": [
+            {
+                "privileges": [
+                    "SELECT",
+                    "EXECUTE"
+                ]
+            }
+        ]
+    }
+}

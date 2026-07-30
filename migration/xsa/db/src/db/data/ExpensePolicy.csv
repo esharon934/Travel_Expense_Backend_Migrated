@@ -1,0 +1,11 @@
+POLICY_ID,POLICY_NAME,TRAVEL_TYPE,EXPENSE_TYPE,RECEIPT_REQUIRED,MAX_AMOUNT_ALLOWED
+1,Domestic Hotel Cap,Domestic,Hotel,Y,5000.00
+2,International Hotel Cap,International,Hotel,Y,15000.00
+3,Domestic Food Cap,Domestic,Food,N,1200.00
+4,International Food Cap,International,Food,N,3000.00
+5,Domestic Travel Cap,Domestic,Travel,Y,8000.00
+6,International Travel Cap,International,Travel,Y,60000.00
+7,Domestic Fuel Cap,Domestic,Fuel,Y,2000.00
+8,International Fuel Cap,International,Fuel,Y,4000.00
+9,Domestic Other Cap,Domestic,Other,N,1000.00
+10,International Other Cap,International,Other,N,2500.00

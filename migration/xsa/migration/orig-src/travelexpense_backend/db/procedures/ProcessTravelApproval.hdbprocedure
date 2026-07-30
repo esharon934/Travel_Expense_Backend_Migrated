@@ -1,0 +1,71 @@
+PROCEDURE "TRAVELEXPENSE"."travelexpense_backend.db.procedures::ProcessTravelApproval"(
+    IN  im_travel_request_id  INTEGER,
+    IN  im_stage              NVARCHAR(20),      -- 'MANAGER' or 'FINANCE'
+    IN  im_action             NVARCHAR(20),      -- 'APPROVED' or 'REJECTED'
+    IN  im_advance_approved   DECIMAL(15,2),     -- only used when stage = FINANCE
+    IN  im_comments           NVARCHAR(400),
+    OUT ov_new_status         NVARCHAR(40)
+)
+LANGUAGE SQLSCRIPT
+SQL SECURITY INVOKER
+DEFAULT SCHEMA "TRAVELEXPENSE"
+AS
+BEGIN
+
+    DECLARE lv_advance_required NVARCHAR(1);
+    DECLARE lv_next_status NVARCHAR(40);
+
+    IF :im_action = 'REJECTED' THEN
+
+        lv_next_status := 'Rejected';
+
+    ELSEIF :im_stage = 'MANAGER' THEN
+
+        SELECT "ADVANCE_REQUIRED"
+          INTO lv_advance_required
+          FROM "travelexpense_backend.db.tables::TravelRequest"
+         WHERE "TRAVEL_REQUEST_ID" = :im_travel_request_id;
+
+        lv_next_status :=
+            CASE
+                WHEN :lv_advance_required = 'Y'
+                THEN 'Waiting for Finance Approval'
+                ELSE 'Manager Approved'
+            END;
+
+    ELSEIF :im_stage = 'FINANCE' THEN
+
+        lv_next_status := 'Finance Approved';
+
+        UPDATE "travelexpense_backend.db.tables::TravelRequest"
+           SET "ADVANCE_AMOUNT_APPROVED" = :im_advance_approved
+         WHERE "TRAVEL_REQUEST_ID" = :im_travel_request_id;
+
+    END IF;
+
+    UPDATE "travelexpense_backend.db.tables::TravelRequest"
+       SET "STATUS" = :lv_next_status
+     WHERE "TRAVEL_REQUEST_ID" = :im_travel_request_id;
+
+    INSERT INTO "travelexpense_backend.db.tables::ApprovalLog"
+    (
+        "APPROVAL_ID",
+        "TRAVEL_REQUEST_ID",
+        "APPROVER_ROLE",
+        "ACTION",
+        "COMMENTS",
+        "ACTION_DATE"
+    )
+    VALUES
+    (
+        "travelexpense_backend.db.sequences::TravelApprovalIdSeq".NEXTVAL,
+        :im_travel_request_id,
+        :im_stage,
+        :im_action,
+        :im_comments,
+        CURRENT_TIMESTAMP
+    );
+
+    ov_new_status := lv_next_status;
+
+END;

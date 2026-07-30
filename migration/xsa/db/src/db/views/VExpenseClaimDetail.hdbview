@@ -1,0 +1,19 @@
+VIEW "travelexpense_backend.db.views::VExpenseClaimDetail" ( "EXPENSE_ID", "TRAVEL_REQUEST_ID", "EMPLOYEE_ID", "EMPLOYEE_NAME", "DEPARTMENT", "TRAVEL_TYPE", "PURPOSE", "EXPENSE_TYPE", "EXPENSE_DATE", "REQUESTED_AMOUNT", "APPROVED_AMOUNT", "CLAIM_STATUS", "POLICY_FLAG" ) AS (SELECT
+    ec."EXPENSE_ID",
+    tr."TRAVEL_REQUEST_ID",
+    e."EMPLOYEE_ID",
+    e."NAME" AS "EMPLOYEE_NAME",
+    e."DEPARTMENT",
+    tr."TRAVEL_TYPE",
+    tr."PURPOSE",
+    ec."EXPENSE_TYPE",
+    ec."EXPENSE_DATE",
+    ec."REQUESTED_AMOUNT",
+    ec."APPROVED_AMOUNT",
+    ec."STATUS" AS "CLAIM_STATUS",
+    ec."POLICY_FLAG"
+FROM "travelexpense_backend.db.tables::ExpenseClaim" AS ec
+INNER JOIN "travelexpense_backend.db.tables::TravelRequest" AS tr
+    ON tr."TRAVEL_REQUEST_ID" = ec."TRAVEL_REQUEST_ID"
+INNER JOIN "travelexpense_backend.db.tables::Employee" AS e
+    ON e."EMPLOYEE_ID" = tr."EMPLOYEE_ID") WITH READ ONLY

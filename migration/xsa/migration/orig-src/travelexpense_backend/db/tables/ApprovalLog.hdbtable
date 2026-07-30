@@ -1,0 +1,14 @@
+table.schemaName = "TRAVELEXPENSE";
+table.tableType = COLUMNSTORE;
+table.description = "Travel Approval Log";
+
+table.columns = [
+  { name = "APPROVAL_ID"; sqlType = INTEGER; nullable = false; comment = "Primary Key"; },
+  { name = "TRAVEL_REQUEST_ID"; sqlType = INTEGER; nullable = false; },
+  { name = "APPROVER_ROLE"; sqlType = NVARCHAR; length = 20; nullable = true; },
+  { name = "ACTION"; sqlType = NVARCHAR; length = 20; nullable = true; },
+  { name = "COMMENTS"; sqlType = NVARCHAR; length = 400; nullable = true; },
+  { name = "ACTION_DATE"; sqlType = TIMESTAMP; nullable = true; }
+];
+
+table.primaryKey.pkcolumns = ["APPROVAL_ID"];

@@ -1,0 +1,20 @@
+---
+  applications:
+  - name: TRAVELEXPENSE_DU-db
+    path: db
+    memory: 256M
+    no-route: true
+    services:
+      - TRAVELEXPENSE_DU-hdi
+      
+    env:
+      TARGET_CONTAINER: TRAVELEXPENSE_DU-hdi
+
+  - name: TRAVELEXPENSE_DU-xsjs-service
+    port: [xsjs-service-port]
+    path: async_xsjs
+    memory: 128M
+    services:
+      - uaa
+      - TRAVELEXPENSE_DU-hdi
+

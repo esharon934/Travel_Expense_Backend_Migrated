@@ -1,0 +1,250 @@
+{
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/fetchDataProxy.xsjs": {
+        "file_name": "fetchDataProxy.xsjs",
+        "file_tokens": 298,
+        "classification": {
+            "imports": [
+                {
+                    "import_path": "$.net.http",
+                    "import_file": "http",
+                    "functions_getting_called_from_import": [
+                        {
+                            "input_args": [
+                                "\"travelexpense_backend.services\"",
+                                "\"travelexpensedest\""
+                            ],
+                            "name": "readDestination"
+                        },
+                        {
+                            "input_args": [],
+                            "name": "Client"
+                        },
+                        {
+                            "input_args": [],
+                            "name": "INTERNAL_SERVER_ERROR"
+                        }
+                    ],
+                    "variables_getting_called_from_import": []
+                },
+                {
+                    "import_path": "$.web",
+                    "import_file": "web",
+                    "functions_getting_called_from_import": [
+                        {
+                            "input_args": [
+                                "$.net.http.GET",
+                                "\"/travelexpense.xsodata/$metadata\""
+                            ],
+                            "name": "WebRequest"
+                        }
+                    ],
+                    "variables_getting_called_from_import": []
+                },
+                {
+                    "import_path": "$.response",
+                    "import_file": "response",
+                    "functions_getting_called_from_import": [
+                        {
+                            "input_args": [
+                                "response.body.asString()"
+                            ],
+                            "name": "setBody"
+                        },
+                        {
+                            "input_args": [
+                                "JSON.stringify({ \"error\": e.toString() })"
+                            ],
+                            "name": "setBody"
+                        }
+                    ],
+                    "variables_getting_called_from_import": [
+                        "status",
+                        "contentType"
+                    ]
+                }
+            ],
+            "functions_created_in_the_file": [
+                {
+                    "input_args": [],
+                    "name": "forwardRequest"
+                }
+            ]
+        }
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/submitrequest.xsjs": {
+        "file_name": "submitrequest.xsjs",
+        "file_tokens": 781,
+        "classification": {
+            "imports": [],
+            "functions_created_in_the_file": [
+                {
+                    "input_args": [],
+                    "name": "handleSubmit"
+                }
+            ]
+        }
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/travelexpense.xsodata": {
+        "file_name": "travelexpense.xsodata",
+        "file_tokens": 494,
+        "classification": [
+            {
+                "entity_name": "travelexpense_backend.db.tables::Employee",
+                "alias": "Employees",
+                "create": null,
+                "update": null,
+                "delete": null
+            },
+            {
+                "entity_name": "travelexpense_backend.db.tables::TravelRequest",
+                "alias": "TravelRequests",
+                "create": null,
+                "update": null,
+                "delete": null
+            },
+            {
+                "entity_name": "travelexpense_backend.db.tables::ExpenseClaim",
+                "alias": "ExpenseClaims",
+                "create": null,
+                "update": null,
+                "delete": null
+            },
+            {
+                "entity_name": "travelexpense_backend.db.tables::ExpensePolicy",
+                "alias": "ExpensePolicies",
+                "create": null,
+                "update": null,
+                "delete": null
+            },
+            {
+                "entity_name": "travelexpense_backend.db.tables::ApprovalLog",
+                "alias": "ApprovalLogs",
+                "create": null,
+                "update": null,
+                "delete": null
+            },
+            {
+                "entity_name": "travelexpense_backend.db.views::VExpenseClaimDetail",
+                "alias": "ExpenseClaimDetails",
+                "create": {
+                    "call": null,
+                    "events": null
+                },
+                "update": {
+                    "call": null,
+                    "events": null
+                },
+                "delete": {
+                    "call": null,
+                    "events": null
+                }
+            }
+        ]
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/expenseapproval.xsjs": {
+        "file_name": "expenseapproval.xsjs",
+        "file_tokens": 758,
+        "classification": {
+            "imports": [
+                {
+                    "import_path": "travelexpense_backend.db.procedures::ProcessExpenseApproval",
+                    "import_file": "ProcessExpenseApproval",
+                    "functions_getting_called_from_import": [],
+                    "variables_getting_called_from_import": []
+                },
+                {
+                    "import_path": "travelexpense_backend.db.tables::ExpenseClaim",
+                    "import_file": "ExpenseClaim",
+                    "functions_getting_called_from_import": [],
+                    "variables_getting_called_from_import": []
+                },
+                {
+                    "import_path": "travelexpense_backend.db.tables::TravelRequest",
+                    "import_file": "TravelRequest",
+                    "functions_getting_called_from_import": [],
+                    "variables_getting_called_from_import": []
+                }
+            ],
+            "functions_created_in_the_file": [
+                {
+                    "input_args": [],
+                    "name": "handleExpenseApproval"
+                }
+            ]
+        }
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/overlimitexpenses.xsjs": {
+        "file_name": "overlimitexpenses.xsjs",
+        "file_tokens": 357,
+        "classification": {
+            "imports": [],
+            "functions_created_in_the_file": [
+                {
+                    "input_args": [],
+                    "name": "handleGet"
+                }
+            ]
+        }
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/travelapproval.xsjs": {
+        "file_name": "travelapproval.xsjs",
+        "file_tokens": 553,
+        "classification": {
+            "imports": [
+                {
+                    "import_path": "$.db",
+                    "import_file": "db",
+                    "functions_getting_called_from_import": [
+                        {
+                            "input_args": [],
+                            "name": "getConnection"
+                        }
+                    ],
+                    "variables_getting_called_from_import": []
+                },
+                {
+                    "import_path": "$.net.http",
+                    "import_file": "net.http",
+                    "functions_getting_called_from_import": [],
+                    "variables_getting_called_from_import": [
+                        "BAD_REQUEST",
+                        "OK",
+                        "INTERNAL_SERVER_ERROR",
+                        "METHOD_NOT_ALLOWED"
+                    ]
+                },
+                {
+                    "import_path": "$.request",
+                    "import_file": "request",
+                    "functions_getting_called_from_import": [],
+                    "variables_getting_called_from_import": [
+                        "body",
+                        "method"
+                    ]
+                },
+                {
+                    "import_path": "$.response",
+                    "import_file": "response",
+                    "functions_getting_called_from_import": [
+                        {
+                            "input_args": [
+                                "string"
+                            ],
+                            "name": "setBody"
+                        }
+                    ],
+                    "variables_getting_called_from_import": [
+                        "status",
+                        "contentType"
+                    ]
+                }
+            ],
+            "functions_created_in_the_file": [
+                {
+                    "input_args": [],
+                    "name": "handleApproval"
+                }
+            ]
+        }
+    }
+}

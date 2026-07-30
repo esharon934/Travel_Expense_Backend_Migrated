@@ -1,0 +1,55 @@
+{
+  "role": {
+    "name": "TRAVELEXPENSE_BACKEND_DB_ROLES_EMPLOYEE",
+    "object_privileges": [
+      {
+        "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_TRAVELREQUEST",
+        "type": "TABLE",
+        "privileges": [
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "SELECT"
+        ]
+      },
+      {
+        "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_EMPLOYEE",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT"
+        ]
+      },
+      {
+        "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_EXPENSECLAIM",
+        "type": "TABLE",
+        "privileges": [
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "SELECT"
+        ]
+      },
+      {
+        "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_APPROVALLOG",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT"
+        ]
+      },
+      {
+        "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_SUBMITTRAVELREQUEST",
+        "type": "PROCEDURE",
+        "privileges": [
+          "EXECUTE"
+        ]
+      },
+      {
+        "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_EXPENSEPOLICY",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT"
+        ]
+      }
+    ]
+  }
+}

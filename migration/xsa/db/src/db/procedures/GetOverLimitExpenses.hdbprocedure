@@ -1,0 +1,30 @@
+PROCEDURE "travelexpense_backend.db.procedures::GetOverLimitExpenses"(
+    OUT ot_result "travelexpense_backend.db.tabletypes::OverLimitExpenseResult"
+)
+LANGUAGE SQLSCRIPT
+SQL SECURITY INVOKER
+READS SQL DATA
+AS
+BEGIN
+
+    ot_result =
+        SELECT
+            ec."EXPENSE_ID"         AS "EXPENSE_ID",
+            ec."TRAVEL_REQUEST_ID"  AS "TRAVEL_REQUEST_ID",
+            e."NAME"                AS "EMPLOYEE_NAME",
+            ec."EXPENSE_TYPE"       AS "EXPENSE_TYPE",
+            ec."EXPENSE_DATE"       AS "EXPENSE_DATE",
+            ec."REQUESTED_AMOUNT"   AS "REQUESTED_AMOUNT",
+            ec."APPROVED_AMOUNT"    AS "APPROVED_AMOUNT",
+            ep."MAX_AMOUNT_ALLOWED" AS "POLICY_CAP"
+        FROM "travelexpense_backend.db.tables::ExpenseClaim" ec
+        INNER JOIN "travelexpense_backend.db.tables::TravelRequest" tr
+            ON tr."TRAVEL_REQUEST_ID" = ec."TRAVEL_REQUEST_ID"
+        INNER JOIN "travelexpense_backend.db.tables::Employee" e
+            ON e."EMPLOYEE_ID" = tr."EMPLOYEE_ID"
+        LEFT OUTER JOIN "travelexpense_backend.db.tables::ExpensePolicy" ep
+            ON ep."TRAVEL_TYPE" = tr."TRAVEL_TYPE"
+           AND ep."EXPENSE_TYPE" = ec."EXPENSE_TYPE"
+        WHERE ec."POLICY_FLAG" = 'OVER_LIMIT';
+
+END;

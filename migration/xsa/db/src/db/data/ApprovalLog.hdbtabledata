@@ -1,0 +1,26 @@
+{
+    "format_version": 1,
+    "imports": [
+        {
+            "target_table": "travelexpense_backend.db.tables::ApprovalLog",
+            "import_settings": {
+                "import_columns": [
+                    "APPROVAL_ID",
+                    "TRAVEL_REQUEST_ID",
+                    "APPROVER_ROLE",
+                    "ACTION",
+                    "COMMENTS",
+                    "ACTION_DATE"
+                ]
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "travelexpense_backend.db.data::ApprovalLog.csv",
+                "has_header": true,
+                "type_config": {
+                    "delimiter": ","
+                }
+            }
+        }
+    ]
+}

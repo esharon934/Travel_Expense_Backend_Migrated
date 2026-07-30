@@ -1,0 +1,29 @@
+{
+    "exposed": true,
+
+    "authentication": null,
+
+    "cors": {
+        "enabled": true,
+
+        "allowOrigin": [
+            "*"
+        ],
+
+        "allowMethods": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "OPTIONS"
+        ],
+
+        "allowHeaders": [
+            "*"
+        ],
+
+        "allowCredentials": false
+    },
+
+    "prevent_xsrf": false
+}

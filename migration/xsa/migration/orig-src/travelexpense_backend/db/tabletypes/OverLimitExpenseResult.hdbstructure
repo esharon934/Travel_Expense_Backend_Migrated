@@ -1,0 +1,11 @@
+table.schemaName = "TRAVELEXPENSE";
+table.columns = [
+    { name = "EXPENSE_ID";        sqlType = INTEGER; },
+    { name = "TRAVEL_REQUEST_ID"; sqlType = INTEGER; },
+    { name = "EMPLOYEE_NAME";     sqlType = NVARCHAR; length = 100; },
+    { name = "EXPENSE_TYPE";      sqlType = NVARCHAR; length = 20; },
+    { name = "EXPENSE_DATE";      sqlType = DATE; },
+    { name = "REQUESTED_AMOUNT";  sqlType = DECIMAL; precision = 15; scale = 2; },
+    { name = "APPROVED_AMOUNT";   sqlType = DECIMAL; precision = 15; scale = 2; },
+    { name = "POLICY_CAP";        sqlType = DECIMAL; precision = 15; scale = 2; }
+];

@@ -1,0 +1,30 @@
+PROCEDURE "travelexpense_backend.db.procedures::SubmitTravelRequest"(
+    IN  im_travel_request_id INTEGER,
+    OUT ov_status            NVARCHAR(40)
+)
+LANGUAGE SQLSCRIPT
+SQL SECURITY DEFINER
+AS
+BEGIN
+
+    DECLARE lv_advance_required NVARCHAR(1);
+
+    SELECT "ADVANCE_REQUIRED"
+      INTO lv_advance_required
+      FROM "travelexpense_backend.db.tables::TravelRequest"
+     WHERE "TRAVEL_REQUEST_ID" = :im_travel_request_id;
+
+    UPDATE "travelexpense_backend.db.tables::TravelRequest"
+       SET "STATUS" = 'Waiting for Manager Approval',
+           "REQUESTED_ON" = CURRENT_DATE,
+           "ADVANCE_AMOUNT_APPROVED" =
+               CASE
+                   WHEN :lv_advance_required = 'Y'
+                   THEN 0.00
+                   ELSE "ADVANCE_AMOUNT_APPROVED"
+               END
+     WHERE "TRAVEL_REQUEST_ID" = :im_travel_request_id;
+
+    ov_status := 'Waiting for Manager Approval';
+
+END;

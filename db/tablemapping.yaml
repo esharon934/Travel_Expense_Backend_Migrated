@@ -1,0 +1,5 @@
+TRAVELEXPENSE.travelexpense_backend.db.tables::ApprovalLog: TRAVELEXPENSE_DU_hdi.travelexpense_backend.db.tables::ApprovalLog
+TRAVELEXPENSE.travelexpense_backend.db.tables::Employee: TRAVELEXPENSE_DU_hdi.travelexpense_backend.db.tables::Employee
+TRAVELEXPENSE.travelexpense_backend.db.tables::ExpenseClaim: TRAVELEXPENSE_DU_hdi.travelexpense_backend.db.tables::ExpenseClaim
+TRAVELEXPENSE.travelexpense_backend.db.tables::ExpensePolicy: TRAVELEXPENSE_DU_hdi.travelexpense_backend.db.tables::ExpensePolicy
+TRAVELEXPENSE.travelexpense_backend.db.tables::TravelRequest: TRAVELEXPENSE_DU_hdi.travelexpense_backend.db.tables::TravelRequest

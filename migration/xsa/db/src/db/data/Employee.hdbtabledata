@@ -1,0 +1,26 @@
+{
+    "format_version": 1,
+    "imports": [
+        {
+            "target_table": "travelexpense_backend.db.tables::Employee",
+            "import_settings": {
+                "import_columns": [
+                    "EMPLOYEE_ID",
+                    "NAME",
+                    "EMAIL",
+                    "DEPARTMENT",
+                    "ROLE",
+                    "LOCATION"
+                ]
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "travelexpense_backend.db.data::Employee.csv",
+                "has_header": true,
+                "type_config": {
+                    "delimiter": ","
+                }
+            }
+        }
+    ]
+}

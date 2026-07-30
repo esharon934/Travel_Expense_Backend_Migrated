@@ -1,0 +1,36 @@
+_schema-version: 2.0
+ID: TRAVELEXPENSE_DU
+description: 
+version: 1.0.0
+
+modules:
+  - name: TRAVELEXPENSE_DU-db
+    type: hdb
+    path: db
+    requires:
+      - name: TRAVELEXPENSE_DU-hdi
+        properties:
+            TARGET_CONTAINER: ~{service-name}
+
+  - name: TRAVELEXPENSE_DU-xsjs-service
+    path: async_xsjs
+    type: nodejs
+    requires:
+      - name: TRAVELEXPENSE_DU-hdi
+      - name: TRAVELEXPENSE_DU-db
+      - name: uaa
+    provides:
+      - name: xsjs
+        properties:
+           url: ${default-url}
+
+
+resources:
+  - name: TRAVELEXPENSE_DU-hdi
+    type: com.sap.xs.hdi-container
+    properties:
+        service-name: ${service-name}
+  - name: uaa
+    type: com.sap.xs.uaa-space
+    parameters:
+      path: xs-security.json

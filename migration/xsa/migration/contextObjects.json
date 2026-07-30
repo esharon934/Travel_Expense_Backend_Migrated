@@ -1,0 +1,118 @@
+[
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.tables::ExpensePolicy",
+        "_objectType": "TABLE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.tables::ExpenseClaim",
+        "_objectType": "TABLE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.tables::Employee",
+        "_objectType": "TABLE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.sequences::ExpenseIdSeq",
+        "_objectType": "SEQUENCE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.sequences::EmployeeIdSeq",
+        "_objectType": "SEQUENCE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.procedures::ProcessTravelApproval",
+        "_objectType": "PROCEDURE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.procedures::ProcessExpenseApproval",
+        "_objectType": "PROCEDURE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.procedures::GetOverLimitExpenses",
+        "_objectType": "PROCEDURE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.tabletypes::OverLimitExpenseResult",
+        "_objectType": "TABLE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "",
+        "_objectType": "SCHEMA"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.tables::TravelRequest",
+        "_objectType": "TABLE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.tables::ApprovalLog",
+        "_objectType": "TABLE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.views::VExpenseClaimDetail",
+        "_objectType": "VIEW"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.sequences::TravelRequestIdSeq",
+        "_objectType": "SEQUENCE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.sequences::TravelApprovalIdSeq",
+        "_objectType": "SEQUENCE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.procedures::SubmitTravelRequest",
+        "_objectType": "PROCEDURE"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.procedures::GetOverLimitExpenses"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.procedures::ProcessExpenseApproval"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.procedures::ProcessTravelApproval"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.procedures::SubmitTravelRequest"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.sequences::EmployeeIdSeq"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.sequences::ExpenseIdSeq"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.sequences::TravelApprovalIdSeq"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "travelexpense_backend.db.sequences::TravelRequestIdSeq"
+    },
+    {
+        "_schemaName": "TRAVELEXPENSE",
+        "_objectName": "OverLimitExpenseResult"
+    }
+]

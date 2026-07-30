@@ -1,0 +1,75 @@
+{
+    "role": {
+        "name": "travelexpense_backend.db.roles::Finance",
+        "object_privileges": [
+            {
+                "name": "travelexpense_backend.db.procedures::GetOverLimitExpenses",
+                "type": "PROCEDURE",
+                "privileges": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::ApprovalLog",
+                "type": "TABLE",
+                "privileges": [
+                    "SELECT",
+                    "INSERT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::ExpenseClaim",
+                "type": "TABLE",
+                "privileges": [
+                    "SELECT",
+                    "UPDATE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::ExpensePolicy",
+                "type": "TABLE",
+                "privileges": [
+                    "INSERT",
+                    "UPDATE",
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::TravelRequest",
+                "type": "TABLE",
+                "privileges": [
+                    "UPDATE",
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::ProcessExpenseApproval",
+                "type": "PROCEDURE",
+                "privileges": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::Employee",
+                "type": "TABLE",
+                "privileges": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::ProcessTravelApproval",
+                "type": "PROCEDURE",
+                "privileges": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.views::VExpenseClaimDetail",
+                "type": "VIEW",
+                "privileges": [
+                    "SELECT"
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,68 @@
+service namespace "travelexpense_backend.xsodata" {
+
+    "travelexpense_backend.db.tables::Employee"
+        as "Employees"
+        navigates ("TravelRequestsOfEmployee" as "TravelRequests");
+
+    "travelexpense_backend.db.tables::TravelRequest"
+        as "TravelRequests"
+        navigates (
+            "EmployeeOfTravelRequest" as "Employee",
+            "ExpenseClaimsOfRequest" as "ExpenseClaims",
+            "ApprovalLogsOfRequest" as "ApprovalLogs"
+        );
+
+    "travelexpense_backend.db.tables::ExpenseClaim"
+        as "ExpenseClaims"
+        navigates ("TravelRequestOfExpenseClaim" as "TravelRequest");
+
+    "travelexpense_backend.db.tables::ExpensePolicy"
+        as "ExpensePolicies";
+
+    "travelexpense_backend.db.tables::ApprovalLog"
+        as "ApprovalLogs"
+        navigates ("TravelRequestOfApprovalLog" as "TravelRequest");
+
+    "travelexpense_backend.db.views::VExpenseClaimDetail"
+        as "ExpenseClaimDetails"
+        keys ("EXPENSE_ID")
+        create forbidden
+        update forbidden
+        delete forbidden;
+
+    association "TravelRequestsOfEmployee"
+        principal "Employees"("EMPLOYEE_ID")
+        multiplicity "1"
+        dependent "TravelRequests"("EMPLOYEE_ID")
+        multiplicity "*";
+
+    association "EmployeeOfTravelRequest"
+        principal "TravelRequests"("EMPLOYEE_ID")
+        multiplicity "*"
+        dependent "Employees"("EMPLOYEE_ID")
+        multiplicity "1";
+
+    association "ExpenseClaimsOfRequest"
+        principal "TravelRequests"("TRAVEL_REQUEST_ID")
+        multiplicity "1"
+        dependent "ExpenseClaims"("TRAVEL_REQUEST_ID")
+        multiplicity "*";
+
+    association "TravelRequestOfExpenseClaim"
+        principal "ExpenseClaims"("TRAVEL_REQUEST_ID")
+        multiplicity "*"
+        dependent "TravelRequests"("TRAVEL_REQUEST_ID")
+        multiplicity "1";
+
+    association "ApprovalLogsOfRequest"
+        principal "TravelRequests"("TRAVEL_REQUEST_ID")
+        multiplicity "1"
+        dependent "ApprovalLogs"("TRAVEL_REQUEST_ID")
+        multiplicity "*";
+
+    association "TravelRequestOfApprovalLog"
+        principal "ApprovalLogs"("TRAVEL_REQUEST_ID")
+        multiplicity "*"
+        dependent "TravelRequests"("TRAVEL_REQUEST_ID")
+        multiplicity "1";
+}

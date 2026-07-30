@@ -1,0 +1,1 @@
+INDEX "travelexpense.db.indices::TravelRequestStatusIndex" ON "travelexpense.db.tables::TravelRequest" ("STATUS")

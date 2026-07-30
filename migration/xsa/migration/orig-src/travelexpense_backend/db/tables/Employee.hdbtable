@@ -1,0 +1,14 @@
+table.schemaName = "TRAVELEXPENSE";
+table.tableType = COLUMNSTORE;
+table.description = "Employee Master Data";
+
+table.columns = [
+  { name = "EMPLOYEE_ID"; sqlType = INTEGER; nullable = false; comment = "Primary Key"; },
+  { name = "NAME"; sqlType = NVARCHAR; length = 100; nullable = false; },
+  { name = "EMAIL"; sqlType = NVARCHAR; length = 150; nullable = false; },
+  { name = "DEPARTMENT"; sqlType = NVARCHAR; length = 80; nullable = true; },
+  { name = "ROLE"; sqlType = NVARCHAR; length = 40; nullable = true; },
+  { name = "LOCATION"; sqlType = NVARCHAR; length = 80; nullable = true; }
+];
+
+table.primaryKey.pkcolumns = ["EMPLOYEE_ID"];

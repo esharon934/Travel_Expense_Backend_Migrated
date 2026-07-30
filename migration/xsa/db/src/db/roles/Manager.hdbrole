@@ -1,0 +1,44 @@
+{
+    "role": {
+        "name": "travelexpense_backend.db.roles::Manager",
+        "object_privileges": [
+            {
+                "name": "travelexpense_backend.db.procedures::ProcessTravelApproval",
+                "type": "PROCEDURE",
+                "privileges": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::ApprovalLog",
+                "type": "TABLE",
+                "privileges": [
+                    "SELECT",
+                    "INSERT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::ExpenseClaim",
+                "type": "TABLE",
+                "privileges": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::TravelRequest",
+                "type": "TABLE",
+                "privileges": [
+                    "UPDATE",
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::Employee",
+                "type": "TABLE",
+                "privileges": [
+                    "SELECT"
+                ]
+            }
+        ]
+    }
+}

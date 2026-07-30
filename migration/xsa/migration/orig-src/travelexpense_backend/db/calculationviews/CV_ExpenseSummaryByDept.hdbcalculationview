@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:AccessControl="http://www.sap.com/ndb/BiModelAccessControl.ecore"
+    xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    schemaVersion="3.0" id="CV_ExpenseSummaryByDept" applyPrivilegeType="NONE"
+    dataCategory="CUBE" defaultClient="$$client$$" defaultLocale="en"
+    translationRelevant="false" outputViewType="Aggregation" enforceSqlExecution="false"
+    executionOrderIndependent="false" runInThreadLocalMode="false">
+
+    <descriptions defaultDescription="Approved travel expense totals by department, travel type and expense type" />
+
+    <localVariables />
+
+    <dataSources>
+        <DataSource id="VExpenseClaimDetail">
+            <resourceUri>travelexpense.db.views::VExpenseClaimDetail</resourceUri>
+        </DataSource>
+    </dataSources>
+
+    <calculationViews>
+        <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+            <descriptions defaultDescription="Aggregation_1" />
+            <viewAttributes>
+                <viewAttribute id="DEPARTMENT" />
+                <viewAttribute id="TRAVEL_TYPE" />
+                <viewAttribute id="EXPENSE_TYPE" />
+                <viewAttribute id="CLAIM_STATUS" />
+                <viewAttribute id="APPROVED_AMOUNT" aggregationType="sum" />
+                <viewAttribute id="REQUESTED_AMOUNT" aggregationType="sum" />
+            </viewAttributes>
+            <input node="#VExpenseClaimDetail">
+                <mapping xsi:type="Calculation:AttributeMapping" target="DEPARTMENT" source="DEPARTMENT" />
+                <mapping xsi:type="Calculation:AttributeMapping" target="TRAVEL_TYPE" source="TRAVEL_TYPE" />
+                <mapping xsi:type="Calculation:AttributeMapping" target="EXPENSE_TYPE" source="EXPENSE_TYPE" />
+                <mapping xsi:type="Calculation:AttributeMapping" target="CLAIM_STATUS" source="CLAIM_STATUS" />
+                <mapping xsi:type="Calculation:AttributeMapping" target="APPROVED_AMOUNT" source="APPROVED_AMOUNT" />
+                <mapping xsi:type="Calculation:AttributeMapping" target="REQUESTED_AMOUNT" source="REQUESTED_AMOUNT" />
+            </input>
+        </calculationView>
+    </calculationViews>
+
+    <logicalModel id="Aggregation_1">
+        <descriptions defaultDescription="CV_ExpenseSummaryByDept" />
+        <attributes>
+            <attribute id="DEPARTMENT" order="1" attributeHierarchyActive="false" displayAttribute="false">
+                <keyMapping columnObjectName="Aggregation_1" columnName="DEPARTMENT" />
+            </attribute>
+            <attribute id="TRAVEL_TYPE" order="2" attributeHierarchyActive="false" displayAttribute="false">
+                <keyMapping columnObjectName="Aggregation_1" columnName="TRAVEL_TYPE" />
+            </attribute>
+            <attribute id="EXPENSE_TYPE" order="3" attributeHierarchyActive="false" displayAttribute="false">
+                <keyMapping columnObjectName="Aggregation_1" columnName="EXPENSE_TYPE" />
+            </attribute>
+            <attribute id="CLAIM_STATUS" order="4" attributeHierarchyActive="false" displayAttribute="false">
+                <keyMapping columnObjectName="Aggregation_1" columnName="CLAIM_STATUS" />
+            </attribute>
+        </attributes>
+        <baseMeasures>
+            <measure id="APPROVED_AMOUNT" order="1" aggregationType="sum" measureType="simple">
+                <measureMapping columnObjectName="Aggregation_1" columnName="APPROVED_AMOUNT" />
+            </measure>
+            <measure id="REQUESTED_AMOUNT" order="2" aggregationType="sum" measureType="simple">
+                <measureMapping columnObjectName="Aggregation_1" columnName="REQUESTED_AMOUNT" />
+            </measure>
+        </baseMeasures>
+        <calculatedMeasures />
+    </logicalModel>
+</Calculation:scenario>

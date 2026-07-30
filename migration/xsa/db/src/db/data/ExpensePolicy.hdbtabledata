@@ -1,0 +1,26 @@
+{
+    "format_version": 1,
+    "imports": [
+        {
+            "target_table": "travelexpense_backend.db.tables::ExpensePolicy",
+            "import_settings": {
+                "import_columns": [
+                    "POLICY_ID",
+                    "POLICY_NAME",
+                    "TRAVEL_TYPE",
+                    "EXPENSE_TYPE",
+                    "RECEIPT_REQUIRED",
+                    "MAX_AMOUNT_ALLOWED"
+                ]
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "travelexpense_backend.db.data::ExpensePolicy.csv",
+                "has_header": true,
+                "type_config": {
+                    "delimiter": ","
+                }
+            }
+        }
+    ]
+}

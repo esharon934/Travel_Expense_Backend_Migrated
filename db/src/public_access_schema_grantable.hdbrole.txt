@@ -1,0 +1,13 @@
+{
+    "role": {
+        "name": "TRAVELEXPENSE_BACKEND_PUBLICACCESSSCHEMA#",
+        "schema_privileges": [
+            {
+                "privileges_with_grant_option": [
+                    "SELECT",
+                    "EXECUTE"
+                ]
+            }
+        ]
+    }
+}

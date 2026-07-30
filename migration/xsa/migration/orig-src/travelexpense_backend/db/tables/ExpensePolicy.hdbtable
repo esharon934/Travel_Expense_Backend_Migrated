@@ -1,0 +1,14 @@
+table.schemaName = "TRAVELEXPENSE";
+table.tableType = COLUMNSTORE;
+table.description = "Expense Policy Master Data";
+
+table.columns = [
+  { name = "POLICY_ID"; sqlType = INTEGER; nullable = false; comment = "Primary Key"; },
+  { name = "POLICY_NAME"; sqlType = NVARCHAR; length = 100; nullable = false; },
+  { name = "TRAVEL_TYPE"; sqlType = NVARCHAR; length = 20; nullable = true; },
+  { name = "EXPENSE_TYPE"; sqlType = NVARCHAR; length = 20; nullable = true; },
+  { name = "RECEIPT_REQUIRED"; sqlType = NVARCHAR; length = 1; nullable = false; defaultValue = "Y"; },
+  { name = "MAX_AMOUNT_ALLOWED"; sqlType = DECIMAL; precision = 15; scale = 2; nullable = true; }
+];
+
+table.primaryKey.pkcolumns = ["POLICY_ID"];

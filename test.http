@@ -1,0 +1,169 @@
+@host = http://localhost:4004
+
+###
+GET {{host}}/
+
+###
+GET {{host}}/travelexpense/$metadata
+
+###
+GET {{host}}/travelexpense/Employees
+Accept: application/json
+
+###
+GET {{host}}/travelexpense/TravelRequests
+Accept: application/json
+
+###
+GET {{host}}/travelexpense/ExpenseClaims
+Accept: application/json
+
+###
+GET {{host}}/travelexpense/ExpensePolicies
+Accept: application/json
+
+###
+GET {{host}}/travelexpense/ApprovalLogs
+Accept: application/json
+
+###
+GET {{host}}/travelexpense/TravelRequests(5002)
+Accept: application/json
+
+###
+POST http://localhost:4004/travelexpense/Employees
+Content-Type: application/json
+
+{
+  "EMPLOYEE_ID": 1005,
+  "NAME": "Alice Johnson",
+  "EMAIL": "alice.johnson@example.com",
+  "DEPARTMENT": "Engineering",
+  "ROLE": "Employee",
+  "LOCATION": "Bengaluru"
+}
+
+###
+GET http://localhost:4004/travelexpense/Employees(1005)
+
+###
+POST http://localhost:4004/travelexpense/TravelRequests
+Content-Type: application/json
+
+{
+  "TRAVEL_REQUEST_ID": 5003,
+  "EMPLOYEE_ID": 1005,
+  "PURPOSE": "Customer Visit",
+  "TRAVEL_TYPE": "Domestic",
+  "SOURCE": "Bengaluru",
+  "DESTINATION": "Hyderabad",
+  "START_DATE": "2026-08-15",
+  "END_DATE": "2026-08-17",
+  "ESTIMATED_COST": 15000,
+  "ADVANCE_REQUIRED": "Y",
+  "ADVANCE_AMOUNT_REQUESTED": 5000,
+  "ADVANCE_AMOUNT_APPROVED": 0,
+  "REQUESTED_ON": "2026-07-30",
+  "STATUS": "Draft",
+  "REIMBURSED_AMOUNT": 0
+}
+
+
+###
+POST http://localhost:4004/custom/submitrequest
+Content-Type: application/json
+
+{
+  "travelRequestId":5003
+}
+
+###
+GET http://localhost:4004/travelexpense/TravelRequests(5003)
+Accept: application/json
+
+###
+POST http://localhost:4004/custom/travelapproval
+Content-Type: application/json
+
+{
+  "travelRequestId":5003,
+  "stage":"Manager",
+  "action":"Approve",
+  "advanceApproved":5000,
+  "comments":"Approved by manager"
+}
+
+###
+GET http://localhost:4004/travelexpense/TravelRequests(5003)
+
+###
+POST http://localhost:4004/custom/travelapproval
+Content-Type: application/json
+
+{
+  "travelRequestId":5003,
+  "stage":"Finance",
+  "action":"Approve",
+  "advanceApproved":5000,
+  "comments":"Advance Approved"
+}
+
+###
+GET http://localhost:4004/travelexpense/TravelRequests(5003)
+
+###
+POST http://localhost:4004/travelexpense/ExpenseClaims
+Content-Type: application/json
+
+{
+  "EXPENSE_ID":9005,
+  "TRAVEL_REQUEST_ID":5003,
+  "EXPENSE_DATE":"2026-08-16",
+  "EXPENSE_TYPE":"Hotel",
+  "REQUESTED_AMOUNT":4800,
+  "APPROVED_AMOUNT":0,
+  "STATUS":"Pending",
+  "POLICY_FLAG":""
+}
+
+###
+GET http://localhost:4004/travelexpense/ExpenseClaims(9005)
+
+###
+POST http://localhost:4004/custom/expenseapproval
+Content-Type: application/json
+
+{
+  "expenseId":9005,
+  "action":"Approve",
+  "approvedAmount":4800
+}
+
+###
+GET http://localhost:4004/travelexpense/ExpenseClaims(9005)
+
+###
+GET http://localhost:4004/travelexpense/TravelRequests(5000)
+
+###
+GET http://localhost:4004/travelexpense/ApprovalLogs
+
+###
+GET http://localhost:4004/travelexpense/ExpenseClaimDetails
+###
+GET http://localhost:4004/travelexpense/ApprovalLogs?$filter=TRAVEL_REQUEST_ID eq 5003
+
+###
+GET http://localhost:4004/travelexpense/ExpenseClaimDetails?$filter=EXPENSE_ID eq 9005
+
+###
+POST http://localhost:4004/custom/overlimitexpenses
+Content-Type: application/json
+
+{}
+
+###
+POST http://localhost:4004/custom/fetchDataProxy
+Content-Type: application/json
+
+{}

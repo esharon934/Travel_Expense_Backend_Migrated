@@ -1,0 +1,10 @@
+role travelexpense_backend.db.roles::Employee
+{
+    sql object "travelexpense_backend.db.tables::TravelRequest": SELECT, INSERT, UPDATE, DELETE;
+    sql object "travelexpense_backend.db.tables::ExpenseClaim": SELECT, INSERT, UPDATE, DELETE;
+    sql object "travelexpense_backend.db.tables::Employee": SELECT;
+    sql object "travelexpense_backend.db.tables::ExpensePolicy": SELECT;
+    sql object "travelexpense_backend.db.tables::ApprovalLog": SELECT;
+
+    sql object "travelexpense_backend.db.procedures::SubmitTravelRequest": EXECUTE;
+}

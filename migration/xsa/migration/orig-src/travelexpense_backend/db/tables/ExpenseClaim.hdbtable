@@ -1,0 +1,19 @@
+table.schemaName = "TRAVELEXPENSE";
+table.tableType = COLUMNSTORE;
+table.description = "Expense Claim Details";
+
+table.columns = [
+  { name = "EXPENSE_ID"; sqlType = INTEGER; nullable = false; comment = "Primary Key"; },
+  { name = "TRAVEL_REQUEST_ID"; sqlType = INTEGER; nullable = false; },
+  { name = "EXPENSE_DATE"; sqlType = DATE; nullable = true; },
+  { name = "EXPENSE_TYPE"; sqlType = NVARCHAR; length = 20; nullable = true; },
+  { name = "REQUESTED_AMOUNT"; sqlType = DECIMAL; precision = 15; scale = 2; nullable = true; defaultValue = "0.00"; },
+  { name = "APPROVED_AMOUNT"; sqlType = DECIMAL; precision = 15; scale = 2; nullable = true; defaultValue = "0.00"; },
+  { name = "STATUS"; sqlType = NVARCHAR; length = 20; nullable = true; defaultValue = "Pending"; },
+  { name = "POLICY_FLAG"; sqlType = NVARCHAR; length = 20; nullable = true; }
+];
+
+table.primaryKey.pkcolumns = ["EXPENSE_ID"];
+
+table.indexes = [];
+

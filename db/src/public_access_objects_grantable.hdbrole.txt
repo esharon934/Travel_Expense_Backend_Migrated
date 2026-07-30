@@ -1,0 +1,166 @@
+{
+    "role": {
+        "name": "TRAVELEXPENSE_BACKEND_PUBLICACCESSOBJECTS#",
+        "object_privileges": [
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_EXPENSEPOLICY",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_EXPENSECLAIM",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_EMPLOYEE",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_SEQUENCES_EXPENSEIDSEQ",
+                "type": "SEQUENCE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_SEQUENCES_EMPLOYEEIDSEQ",
+                "type": "SEQUENCE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_PROCESSTRAVELAPPROVAL",
+                "type": "PROCEDURE",
+                "privileges_with_grant_option": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_PROCESSEXPENSEAPPROVAL",
+                "type": "PROCEDURE",
+                "privileges_with_grant_option": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_GETOVERLIMITEXPENSES",
+                "type": "PROCEDURE",
+                "privileges_with_grant_option": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_TABLETYPES_OVERLIMITEXPENSERESULT",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_TRAVELREQUEST",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_TABLES_APPROVALLOG",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_VIEWS_VEXPENSECLAIMDETAIL",
+                "type": "VIEW",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_SEQUENCES_TRAVELREQUESTIDSEQ",
+                "type": "SEQUENCE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_SEQUENCES_TRAVELAPPROVALIDSEQ",
+                "type": "SEQUENCE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_SUBMITTRAVELREQUEST",
+                "type": "PROCEDURE",
+                "privileges_with_grant_option": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_GETOVERLIMITEXPENSES",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_PROCESSEXPENSEAPPROVAL",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_PROCESSTRAVELAPPROVAL",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_PROCEDURES_SUBMITTRAVELREQUEST",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_SEQUENCES_EMPLOYEEIDSEQ",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_SEQUENCES_EXPENSEIDSEQ",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_SEQUENCES_TRAVELAPPROVALIDSEQ",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "TRAVELEXPENSE_BACKEND_DB_SEQUENCES_TRAVELREQUESTIDSEQ",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "OVERLIMITEXPENSERESULT",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            }
+        ]
+    }
+}

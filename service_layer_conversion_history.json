@@ -1,0 +1,35 @@
+{
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/fetchDataProxy.xsjs": {
+        "destination_path": [
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/handlers/fetchDataProxy.js"
+        ]
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/submitrequest.xsjs": {
+        "destination_path": [
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/handlers/submitrequest.js"
+        ]
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/travelexpense.xsodata": {
+        "destination_path": [
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/service.cds",
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/service.js"
+        ]
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/expenseapproval.xsjs": {
+        "destination_path": [
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/handlers/expenseapproval.js"
+        ]
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/overlimitexpenses.xsjs": {
+        "destination_path": [
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/handlers/overlimitexpenses.js"
+        ]
+    },
+    "/home/user/projects/POC_Demo/Travel_Migration/async_xsjs/lib/travelexpense_backend/services/travelapproval.xsjs": {
+        "destination_path": [
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/handlers/travelapproval.js",
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/custom-service.js",
+            "/home/user/projects/POC_Demo/Travel_Migration/srv/lib/travelexpense_backend/services/custom-service.cds"
+        ]
+    }
+}

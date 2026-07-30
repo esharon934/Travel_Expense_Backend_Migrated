@@ -1,0 +1,6 @@
+host = "vsai4t0501.od.sap.biz";
+port = 8000;
+description = "Internal Target Service Destination";
+useSSL = false;
+pathPrefix = "/travelexpense/services";
+authType = none;

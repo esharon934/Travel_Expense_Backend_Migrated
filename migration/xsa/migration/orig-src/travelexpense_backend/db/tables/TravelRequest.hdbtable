@@ -1,0 +1,23 @@
+table.schemaName = "TRAVELEXPENSE";
+table.tableType = COLUMNSTORE;
+table.description = "Travel Request Details";
+
+table.columns = [
+  { name = "TRAVEL_REQUEST_ID"; sqlType = INTEGER; nullable = false; comment = "Primary Key"; },
+  { name = "EMPLOYEE_ID"; sqlType = INTEGER; nullable = false; },
+  { name = "PURPOSE"; sqlType = NVARCHAR; length = 200; nullable = true; },
+  { name = "TRAVEL_TYPE"; sqlType = NVARCHAR; length = 20; nullable = true; },
+  { name = "SOURCE"; sqlType = NVARCHAR; length = 80; nullable = true; },
+  { name = "DESTINATION"; sqlType = NVARCHAR; length = 80; nullable = true; },
+  { name = "START_DATE"; sqlType = DATE; nullable = true; },
+  { name = "END_DATE"; sqlType = DATE; nullable = true; },
+  { name = "ESTIMATED_COST"; sqlType = DECIMAL; precision = 15; scale = 2; nullable = true; },
+  { name = "ADVANCE_REQUIRED"; sqlType = NVARCHAR; length = 1; nullable = false; defaultValue = "N"; },
+  { name = "ADVANCE_AMOUNT_REQUESTED"; sqlType = DECIMAL; precision = 15; scale = 2; nullable = true; defaultValue = "0.00"; },
+  { name = "ADVANCE_AMOUNT_APPROVED"; sqlType = DECIMAL; precision = 15; scale = 2; nullable = true; defaultValue = "0.00"; },
+  { name = "REQUESTED_ON"; sqlType = DATE; nullable = true; },
+  { name = "STATUS"; sqlType = NVARCHAR; length = 40; nullable = false; defaultValue = "Draft"; },
+  { name = "REIMBURSED_AMOUNT"; sqlType = DECIMAL; precision = 15; scale = 2; nullable = true; defaultValue = "0.00"; }
+];
+
+table.primaryKey.pkcolumns = ["TRAVEL_REQUEST_ID"];

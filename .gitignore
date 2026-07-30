@@ -1,0 +1,4 @@
+node_modules/
+gen/
+db.sqlite
+.DS_Store

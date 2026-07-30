@@ -1,0 +1,166 @@
+{
+    "role": {
+        "name": "travelexpense_backend::PublicAccessObjects#",
+        "object_privileges": [
+            {
+                "name": "travelexpense_backend.db.tables::ExpensePolicy",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::ExpenseClaim",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::Employee",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.sequences::ExpenseIdSeq",
+                "type": "SEQUENCE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.sequences::EmployeeIdSeq",
+                "type": "SEQUENCE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::ProcessTravelApproval",
+                "type": "PROCEDURE",
+                "privileges_with_grant_option": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::ProcessExpenseApproval",
+                "type": "PROCEDURE",
+                "privileges_with_grant_option": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::GetOverLimitExpenses",
+                "type": "PROCEDURE",
+                "privileges_with_grant_option": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tabletypes::OverLimitExpenseResult",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::TravelRequest",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.tables::ApprovalLog",
+                "type": "TABLE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.views::VExpenseClaimDetail",
+                "type": "VIEW",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.sequences::TravelRequestIdSeq",
+                "type": "SEQUENCE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.sequences::TravelApprovalIdSeq",
+                "type": "SEQUENCE",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::SubmitTravelRequest",
+                "type": "PROCEDURE",
+                "privileges_with_grant_option": [
+                    "EXECUTE"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::GetOverLimitExpenses",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::ProcessExpenseApproval",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::ProcessTravelApproval",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.procedures::SubmitTravelRequest",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.sequences::EmployeeIdSeq",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.sequences::ExpenseIdSeq",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.sequences::TravelApprovalIdSeq",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "travelexpense_backend.db.sequences::TravelRequestIdSeq",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            },
+            {
+                "name": "OverLimitExpenseResult",
+                "privileges_with_grant_option": [
+                    "SELECT"
+                ]
+            }
+        ]
+    }
+}

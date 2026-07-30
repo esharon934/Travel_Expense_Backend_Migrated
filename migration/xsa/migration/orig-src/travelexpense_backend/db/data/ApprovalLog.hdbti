@@ -1,0 +1,9 @@
+import = [
+    {
+        table = "travelexpense_backend.db.tables::ApprovalLog";
+        schema = "TRAVELEXPENSE";
+        file = "travelexpense_backend.db.data:ApprovalLog.csv";
+        header = true;
+        delimField = ",";
+    }
+];

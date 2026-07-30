@@ -1,0 +1,28 @@
+role travelexpense_backend.db.roles::Finance
+{
+    sql object "travelexpense_backend.db.tables::Employee": SELECT;
+
+    sql object "travelexpense_backend.db.tables::TravelRequest":
+        SELECT, UPDATE;
+
+    sql object "travelexpense_backend.db.tables::ExpenseClaim":
+        SELECT, UPDATE;
+
+    sql object "travelexpense_backend.db.tables::ExpensePolicy":
+        SELECT, INSERT, UPDATE;
+
+    sql object "travelexpense_backend.db.tables::ApprovalLog":
+        SELECT, INSERT;
+
+    sql object "travelexpense_backend.db.views::VExpenseClaimDetail":
+        SELECT;
+
+    sql object "travelexpense_backend.db.procedures::ProcessTravelApproval":
+        EXECUTE;
+
+    sql object "travelexpense_backend.db.procedures::ProcessExpenseApproval":
+        EXECUTE;
+
+    sql object "travelexpense_backend.db.procedures::GetOverLimitExpenses":
+        EXECUTE;
+}

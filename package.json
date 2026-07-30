@@ -1,0 +1,54 @@
+{
+  "name": "Travel_Migration",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.16.0",
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/cds-lsp": "^10.0.1",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9.9.3"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      }
+    },
+    "cov2ap": {
+      "plugin": true,
+      "path": "v2"
+    },
+    "cdsc": {
+      "docs": true
+    },
+    "hana": {
+      "comments": true,
+      "deploy-format": "hdbtable"
+    },
+    "build": {
+      "target": "gen",
+      "tasks": [
+        {
+          "for": "hana",
+          "src": "db",
+          "options": {
+            "model": [
+              "srv",
+              "app",
+              "db"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

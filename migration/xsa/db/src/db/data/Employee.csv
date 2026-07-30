@@ -1,0 +1,5 @@
+EMPLOYEE_ID,NAME,EMAIL,DEPARTMENT,ROLE,LOCATION
+1001,Asha Rao,asha.rao@example.com,Engineering,Employee,Bengaluru
+1002,Wei Chen,wei.chen@example.com,Engineering,Manager,Bengaluru
+1003,Priya Nair,priya.nair@example.com,Finance,Finance,Chennai
+1004,Marco Silva,marco.silva@example.com,Sales,Employee,Mumbai

@@ -1,0 +1,9 @@
+import = [
+    {
+        table = "travelexpense_backend.db.tables::Employee";
+        schema = "TRAVELEXPENSE";
+        file = "travelexpense_backend.db.data:Employee.csv";
+        header = true;
+        delimField = ",";
+    }
+];

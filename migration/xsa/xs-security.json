@@ -1,0 +1,23 @@
+{
+    "xsappname": "TRAVELEXPENSE_DU",
+    "scopes": [
+        {
+            "name": "$XSAPPNAME.travelexpense_backend.Execute",
+            "description": "Execute travel expense application"
+        }
+    ],
+    "role-templates": [
+        {
+            "name": "travelexpense_backend_db_roles_Employee",
+            "scope-references": []
+        },
+        {
+            "name": "travelexpense_backend_db_roles_Finance",
+            "scope-references": []
+        },
+        {
+            "name": "travelexpense_backend_db_roles_Manager",
+            "scope-references": []
+        }
+    ]
+}
